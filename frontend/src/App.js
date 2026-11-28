@@ -28,6 +28,7 @@ import TherapistLoginPage from "./pages/TherapistLoginPage";
 import TherapistDashboardPage from "./pages/TherapistDashboardPage";
 import UserAuthPage from "./pages/UserAuthPage";
 import Error404 from "./pages/Error404";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 import { Toaster } from "./components/ui/toaster";
 
 // Scroll to top component
@@ -84,6 +85,7 @@ function AppRoutes() {
         <Route path="/blog" element={<PublicLayout><BlogPage /></PublicLayout>} />
         <Route path="/blog/:slug" element={<PublicLayout><SingleBlog /></PublicLayout>} />
         <Route path="/contact" element={<PublicLayout><ContactPage /></PublicLayout>} />
+        <Route path="/privacy" element={<PublicLayout><PrivacyPolicy /></PublicLayout>} />
         <Route path="/appointment" element={<PublicLayout><AppointmentPage /></PublicLayout>} />
         <Route path="/join-team" element={<PublicLayout><JoinOurTeamPage /></PublicLayout>} />
         <Route path="/self-assessment" element={<PublicLayout><SelfAssessmentPage /></PublicLayout>} />
