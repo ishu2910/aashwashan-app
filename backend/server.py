@@ -1238,6 +1238,7 @@ class AppointmentRequestData(BaseModel):
     sessionDuration: Optional[str] = "45 minutes"
     price: Optional[int] = 999
     therapist_name: Optional[str] = "Any Available"
+    consent_accepted: bool
 
 @api_router.post("/appointments/request")
 async def request_appointment(
@@ -1246,6 +1247,11 @@ async def request_appointment(
 ):
     """Submit appointment request - sends email to care@aashwashan.com"""
     try:
+        if not request.consent_accepted:
+            raise HTTPException(
+                status_code=400,
+                detail="Please accept the Terms & Conditions and Privacy Policy."
+            )
         # Store the request in database
         appointment = AppointmentRequestModel(
     client_name=request.name,
@@ -1258,6 +1264,9 @@ async def request_appointment(
     appointment_date=datetime.strptime(request.date, "%Y-%m-%d").date(),
     appointment_time=request.time,
     message=request.message,
+    consent_accepted=request.consent_accepted,
+    consent_timestamp=datetime.now(timezone.utc) if request.consent_accepted else None,
+    consent_version="terms-privacy-v1" if request.consent_accepted else None,
     status="Pending",
 )
 
@@ -1316,9 +1325,15 @@ async def request_appointment(
             "message": "Your appointment request has been submitted. Our team will contact you within 24 hours.",
             "request_id": appointment.id
         }
+    except HTTPException:
+        raise
     except Exception as e:
+        await db.rollback()
         logger.error(f"Error processing appointment request: {str(e)}")
-        raise HTTPException(status_code=500, detail="Failed to process appointment request")
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to process appointment request"
+        )
 
 @api_router.get("/appointments", response_model=List[Appointment])
 async def get_appointments(

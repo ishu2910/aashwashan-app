@@ -5,6 +5,7 @@ import { toast } from '../hooks/use-toast';
 import { services } from '../data/mockData';
 import api from "../api";
 import SEO from "@/components/SEO";
+import PrivacyPolicy from "./PrivacyPolicy";
 
 
 const API = "https://aashwashan-app-1.onrender.com/api";
@@ -22,6 +23,8 @@ const AppointmentPage = () => {
   message: ''
 });
   const [isSubmitting, setIsSubmitting] = useState(false);
+const [showConsentModal, setShowConsentModal] = useState(false);
+const [consentChecked, setConsentChecked] = useState(false);
 
   useEffect(() => {
   if (location.state?.therapist) {
@@ -39,52 +42,75 @@ const AppointmentPage = () => {
     });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    try {
-      const payload = {
-  ...formData,
-  therapist_name: formData.therapist
+  
+const handleSubmit = (e) => {
+  e.preventDefault();
+  console.log("BOOKING FORM SUBMITTED - OPENING CONSENT MODAL");
+  setConsentChecked(false);
+  setShowConsentModal(true);
 };
 
-const response = await api.post(`${API}/appointments/request`, {
-  name: formData.name,
-  email: formData.email,
-  phone: formData.phone,
-  therapist_name: formData.therapist || "Any Available",
-  date: formData.date,
-  time: formData.time,
-  message: formData.message,
-  sessionDuration: formData.service || "45 minutes",
-  price: 999
-});
+const confirmBooking = async () => {
+  if (!consentChecked) {
+    toast({
+      title: "Consent Required",
+      description: "Please accept the Terms & Conditions and Privacy Policy.",
+      variant: "destructive"
+    });
+    return;
+  }
 
-// Google Ads conversion tracking
-if (typeof window.gtag === 'function') {
-  window.gtag('event', 'conversion', {
-    send_to: 'AW-18582630853/ciuPCJzL6bodEMXj8ZxF'
-  });
-}
-      
-      toast({
-        title: "Appointment Requested!",
-        description: "We've received your appointment request. Our team will contact you within 24 hours to confirm. A confirmation email has been sent to your email address.",
+  setShowConsentModal(false);
+  setIsSubmitting(true);
+
+  try {
+    const response = await api.post(`${API}/appointments/request`, {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      therapist_name: formData.therapist || "Any Available",
+      date: formData.date,
+      time: formData.time,
+      message: formData.message,
+      sessionDuration: formData.service || "45 minutes",
+      price: 999,
+      consent_accepted: true
+    });
+
+    // Google Ads conversion tracking
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'conversion', {
+        send_to: 'AW-18582630853/ciuPCJzL6bodEMXj8ZxF'
       });
-      
-      setFormData({ name: '', email: '', phone: '',  therapist: '', service: '', date: '', time: '', message: '' });
-    } catch (error) {
-      console.error('Error submitting appointment:', error);
-      toast({
-        title: "Error",
-        description: "There was an error submitting your appointment. Please try again or call us directly.",
-        variant: "destructive"
-      });
-    } finally {
-      setIsSubmitting(false);
     }
-  };
+
+    toast({
+      title: "Appointment Requested!",
+      description: "We've received your appointment request. Our team will contact you within 24 hours to confirm. A confirmation email has been sent to your email address."
+    });
+
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      therapist: '',
+      service: '',
+      date: '',
+      time: '',
+      message: ''
+    });
+
+  } catch (error) {
+    console.error('Error submitting appointment:', error);
+    toast({
+      title: "Error",
+      description: "There was an error submitting your appointment. Please try again or call us directly.",
+      variant: "destructive"
+    });
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
   return (
     <>
@@ -272,9 +298,10 @@ if (typeof window.gtag === 'function') {
     We'll contact you within 24 hours to confirm your preferred session time.
   </p>
 </div>
-                <button 
-                  type="submit"
-                  disabled={isSubmitting}
+                <button
+  type="submit"
+  onClick={() => console.log("BOOK BUTTON CLICKED")}
+  disabled={isSubmitting}
                   className="w-full bg-gradient-to-r from-teal-500 to-cyan-600 text-white py-4 rounded-full font-semibold text-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] disabled:bg-gray-400 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? 'Booking Your Session...' : 'Book My Session'}
@@ -330,6 +357,224 @@ if (typeof window.gtag === 'function') {
         </div>
       </section>
     </div>
+
+      {showConsentModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-6">
+          <div
+            className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="consent-title"
+          >
+            <div className="flex items-center justify-between border-b p-5">
+              <div>
+                <h2 id="consent-title" className="text-xl font-bold text-gray-900">
+                  Terms & Conditions and Privacy Policy
+                </h2>
+                <p className="mt-1 text-sm text-gray-500">
+                  Please read the following before confirming your booking.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowConsentModal(false)}
+                className="rounded-full px-3 py-2 text-gray-500 hover:bg-gray-100"
+                aria-label="Close"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="max-h-[55vh] overflow-y-auto p-5">
+              <article className="space-y-6 text-sm leading-7 text-gray-700">
+                <section>
+                  <h3 className="mb-3 text-xl font-bold text-gray-900">
+                    Aashwashan – Terms & Conditions
+                  </h3>
+                  <p className="mb-2">
+                    Operated by Subconscious Health Private Limited.
+                  </p>
+                  <p>
+                    Last updated: 29 November 2026
+                  </p>
+                </section>
+
+                <section>
+                  <h4 className="font-bold text-gray-900">1. Introduction</h4>
+                  <p>
+                    These Terms & Conditions govern your use of Aashwashan's
+                    website, appointment booking services and related offerings.
+                    By booking a session, you agree to these terms.
+                  </p>
+                </section>
+
+                <section>
+                  <h4 className="font-bold text-gray-900">2. Our Services</h4>
+                  <p>
+                    Aashwashan connects individuals with psychologists and
+                    mental health professionals through online sessions.
+                    Session duration depends on the service selected.
+                    Our services are not a replacement for emergency medical care.
+                  </p>
+                </section>
+
+                <section>
+                  <h4 className="font-bold text-gray-900">3. Appointment Booking</h4>
+                  <ul className="list-disc space-y-1 pl-5">
+                    <li>No account is required to request an appointment.</li>
+                    <li>You may book for yourself or another person if you have permission to share their details.</li>
+                    <li>Preferred dates, times and psychologists are subject to availability.</li>
+                    <li>Submitting a request does not guarantee confirmation.</li>
+                    <li>Please provide accurate contact and booking information.</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h4 className="font-bold text-gray-900">4. Psychologist Availability</h4>
+                  <p>
+                    If your preferred psychologist is unavailable, we may offer
+                    another available professional. If you decline the
+                    alternative, you will receive a 100% refund for that booking.
+                    You may also request a psychologist change, subject to availability.
+                  </p>
+                </section>
+
+                <section>
+                  <h4 className="font-bold text-gray-900">5. Payments</h4>
+                  <p>
+                    Payments are made directly to Aashwashan through available
+                    payment methods. Aashwashan coordinates payments with its
+                    associated psychologists and professionals.
+                  </p>
+                </section>
+
+                <section>
+                  <h4 className="font-bold text-gray-900">6. Cancellation and Rescheduling</h4>
+                  <ul className="list-disc space-y-1 pl-5">
+                    <li>Cancellation at least one hour before the session is eligible for a full refund or rescheduling to the next day, subject to availability.</li>
+                    <li>A booking may be rescheduled once.</li>
+                    <li>Late cancellations and missed sessions will be reviewed based on the circumstances. Please contact our support team.</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h4 className="font-bold text-gray-900">7. Refund Processing</h4>
+                  <p>
+                    Eligible refunds will be processed within 7 days of refund approval.
+                  </p>
+                </section>
+
+                <section>
+                  <h4 className="font-bold text-gray-900">8. Late Arrival</h4>
+                  <p>
+                    Please inform the team or psychologist if you arrive late.
+                    Any adjustment to the session will depend on the circumstances
+                    and the psychologist's availability.
+                  </p>
+                </section>
+
+                <section>
+                  <h4 className="font-bold text-gray-900">9. Session Language</h4>
+                  <p>
+                    Language preferences will be accommodated subject to the
+                    availability of the selected psychologist.
+                  </p>
+                </section>
+
+                <section>
+                  <h4 className="font-bold text-gray-900">10. Professional Relationship</h4>
+                  <p>
+                    Psychologists and professionals associated with Aashwashan
+                    may work with us as independent or partner professionals.
+                    Customers are expected to communicate respectfully and
+                    provide accurate information relevant to their sessions.
+                  </p>
+                </section>
+
+                <section>
+                  <h4 className="font-bold text-gray-900">11. Refunds and Service Concerns</h4>
+                  <p>
+                    Dissatisfaction with a completed session, by itself, does
+                    not automatically qualify for a refund. You may contact our
+                    support team to raise a service concern.
+                  </p>
+                </section>
+
+                <section>
+                  <h4 className="font-bold text-gray-900">12. Minors</h4>
+                  <p>
+                    Services may be available to adults and minors. For minors,
+                    appropriate parent or legal guardian consent and involvement
+                    will be required.
+                  </p>
+                </section>
+
+                <section>
+                  <h4 className="font-bold text-gray-900">13. Changes to These Terms</h4>
+                  <p>
+                    Aashwashan may update these Terms from time to time.
+                    Updated terms will be published on our website.
+                  </p>
+                </section>
+
+                <section>
+                  <h4 className="font-bold text-gray-900">14. Contact Us</h4>
+                  <p>
+                    Subconscious Health Private Limited (Aashwashan)
+                    <br />
+                    Email: care@aashwashan.com
+                    <br />
+                    Website: https://aashwashan.com/
+                  </p>
+                </section>
+
+                <div className="border-t pt-6">
+                  <h3 className="mb-3 text-xl font-bold text-gray-900">
+                    Privacy Policy
+                  </h3>
+                  <PrivacyPolicy />
+                </div>
+              </article>
+            </div>
+
+            <div className="border-t bg-gray-50 p-5">
+              <label className="flex cursor-pointer items-start gap-3 text-sm text-gray-700">
+                <input
+                  type="checkbox"
+                  checked={consentChecked}
+                  onChange={(e) => setConsentChecked(e.target.checked)}
+                  className="mt-1 h-4 w-4 accent-teal-600"
+                />
+                <span>
+                  I have read and agree to Aashwashan's Terms & Conditions
+                  and Privacy Policy.
+                </span>
+              </label>
+
+              <div className="mt-4 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                <button
+                  type="button"
+                  onClick={() => setShowConsentModal(false)}
+                  className="rounded-full border border-gray-300 px-6 py-3 font-medium text-gray-700 hover:bg-gray-100"
+                >
+                  Go Back
+                </button>
+
+                <button
+                  type="button"
+                  onClick={confirmBooking}
+                  disabled={!consentChecked || isSubmitting}
+                  className="rounded-full bg-gradient-to-r from-teal-500 to-cyan-600 px-6 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  {isSubmitting ? "Submitting..." : "Accept & Confirm Booking"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
     </>
   );
 };

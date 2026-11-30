@@ -1,4 +1,5 @@
   import React from 'react';
+  import PrivacyPolicy from './PrivacyPolicy';
   import { Link, useNavigate } from 'react-router-dom';
   import { Phone, CheckCircle, Users, Home as HomeIcon, Heart, HeartHandshake, ShieldCheck, Clock, ChevronDown, ChevronUp, X, Calendar, User, Mail, Wind, BookHeart, Activity, MessageCircle, HelpCircle, Send, CreditCard, Moon, ArrowRight, Sparkles, TrendingUp, Compass, Lock } from 'lucide-react';
   import { services, team, testimonials, faqs } from '../data/mockData';
@@ -38,6 +39,8 @@
     const navigate = useNavigate();
     const [openFaqIndex, setOpenFaqIndex] = React.useState(0);
     const [isModalOpen, setIsModalOpen] = React.useState(false);
+    const [showConsentModal, setShowConsentModal] = React.useState(false);
+   const [consentChecked, setConsentChecked] = React.useState(false);
     const [isSymptomModalOpen, setIsSymptomModalOpen] = React.useState(false);
     const [isBreathingModalOpen, setIsBreathingModalOpen] = React.useState(false);
     const [isGratitudeModalOpen, setIsGratitudeModalOpen] = React.useState(false);
@@ -218,66 +221,78 @@ React.useEffect(() => {
       setMessageText(filtered);
     };
 
-    const handleSubmit = async (e) => {
-      e.preventDefault();
-      
-      if (!selectedSessionDuration) {
-        toast({
-          title: "Please select a session duration",
-          variant: "destructive"
-        });
-        return;
-      }
-      
-      setIsSubmitting(true);
-      
-      const appointmentData = {
-        ...formData,
-        sessionDuration: SESSION_PRICING[selectedSessionDuration]?.duration || '45 minutes',
-        price: calculatePrice(),
-        message: `Requested therapist: ${selectedTherapist?.name || 'Any'}. Session: ${SESSION_PRICING[selectedSessionDuration]?.duration || '45 minutes'}. ${formData.message}`,
-        therapist_name: selectedTherapist?.name || 'Any Available'
-      };
-      
-      try {
-        // Send appointment request via email to care@aashwashan.com
-        await axios.post(`${API}/appointments/request`, appointmentData);
+   const handleSubmit = (e) => {
+  e.preventDefault();
 
-        // Google Ads conversion tracking
-if (typeof window.gtag === 'function') {
-  window.gtag('event', 'conversion', {
-    send_to: 'AW-18582630853/ciuPCJzL6bodEMXj8ZxF'
-  });
-}
-        
-// GA4 booking success tracking
-if (typeof window.gtag === 'function') {
-  window.gtag('event', 'booking_success', {
-    therapist_name: appointmentData.therapist_name,
-    session_duration: appointmentData.sessionDuration,
-    value: appointmentData.price,
-    currency: 'INR'
-  });
-}
+  if (!selectedSessionDuration) {
+    toast({
+      title: "Please select a session duration",
+      variant: "destructive"
+    });
+    return;
+  }
 
-        closeModal();
-        setBookingComplete(true);
-        toast({
-          title: "Request Submitted!",
-          description: "We've received your booking request. Our team will contact you within 24 hours to confirm your session.",
-        });
-        
-      } catch (error) {
-        console.error('Error submitting appointment:', error);
-        toast({
-          title: "Error",
-          description: "There was an error submitting your request. Please try again.",
-          variant: "destructive"
-        });
-      } finally {
-        setIsSubmitting(false);
-      }
-    };
+  setConsentChecked(false);
+  setShowConsentModal(true);
+};
+      
+      
+    const confirmBooking = async () => {
+  if (!consentChecked) {
+    return;
+  }
+
+  setIsSubmitting(true);
+  setShowConsentModal(false);
+
+  const appointmentData = {
+    ...formData,
+    sessionDuration: SESSION_PRICING[selectedSessionDuration]?.duration || '45 minutes',
+    price: calculatePrice(),
+    message: `Requested therapist: ${selectedTherapist?.name || 'Any'}. Session: ${SESSION_PRICING[selectedSessionDuration]?.duration || '45 minutes'}. ${formData.message}`,
+    therapist_name: selectedTherapist?.name || 'Any Available',
+    consent_accepted: true
+  };
+
+  try {
+    await axios.post(`${API}/appointments/request`, appointmentData);
+
+    // Google Ads conversion tracking
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'conversion', {
+        send_to: 'AW-18582630853/ciuPCJzL6bodEMXj8ZxF'
+      });
+    }
+
+    // GA4 booking success tracking
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'booking_success', {
+        therapist_name: appointmentData.therapist_name,
+        session_duration: appointmentData.sessionDuration,
+        value: appointmentData.price,
+        currency: 'INR'
+      });
+    }
+
+    closeModal();
+    setBookingComplete(true);
+
+    toast({
+      title: "Request Submitted!",
+      description: "We've received your booking request. Our team will contact you within 24 hours to confirm your session.",
+    });
+
+  } catch (error) {
+    console.error('Error submitting appointment:', error);
+    toast({
+      title: "Error",
+      description: "There was an error submitting your request. Please try again.",
+      variant: "destructive"
+    });
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
     const handlePaymentComplete = () => {
       setIsPaymentModalOpen(false);
@@ -2578,6 +2593,115 @@ data-aos="fade-up"
                   Our team will contact you within 24 hours to confirm your session.
                 </p>
               </form>
+            </div>
+          </div>
+        )}
+
+        {/* Booking Consent Modal */}
+        {showConsentModal && (
+          <div className="fixed inset-0 z-[60] bg-black/60 flex items-center justify-center p-4">
+            <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl">
+
+              <div className="p-5 border-b flex items-center justify-between">
+                <h2 className="text-xl font-bold text-gray-900">
+                  Terms & Conditions and Privacy Policy
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setShowConsentModal(false)}
+                  className="text-gray-500 hover:text-gray-800"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+
+              <div className="overflow-y-auto p-5 flex-1">
+                <h3 className="text-lg font-bold mb-3">Terms & Conditions</h3>
+
+                <p className="mb-4">
+                  By booking a session with Aashwashan, operated by
+                  Subconscious Health Private Limited, you agree to the
+                  following terms.
+                </p>
+
+                <p className="font-semibold mt-4">1. Bookings and Sessions</p>
+                <p>
+                  Session duration and fees depend on the service selected
+                  during booking. Our team will contact you to confirm your
+                  appointment.
+                </p>
+
+                <p className="font-semibold mt-4">2. Cancellation and Rescheduling</p>
+                <p>
+                  Cancellations made at least one hour before the scheduled
+                  session may be eligible for a full refund or rescheduling
+                  to the next day. Each booking can be rescheduled once.
+                </p>
+
+                <p className="font-semibold mt-4">3. Therapist Availability</p>
+                <p>
+                  Your preferred psychologist is subject to availability.
+                  If unavailable, we may offer another psychologist. If you
+                  do not wish to proceed with the alternative, you may
+                  request a full refund.
+                </p>
+
+                <p className="font-semibold mt-4">4. Late Arrival and Missed Sessions</p>
+                <p>
+                  Late arrivals and missed sessions will be handled based
+                  on the circumstances and the psychologist's availability.
+                </p>
+
+                <p className="font-semibold mt-4">5. Minors</p>
+                <p>
+                  Services for minors require appropriate consent and
+                  involvement of a parent or legal guardian.
+                </p>
+
+                <p className="font-semibold mt-4">6. Refunds</p>
+                <p>
+                  Eligible refunds will be processed within seven days
+                  after approval. Completion of a session followed by
+                  dissatisfaction alone does not automatically qualify
+                  for a refund.
+                </p>
+
+                <p className="font-semibold mt-4">7. Contact</p>
+                <p>
+                  For booking-related questions, contact
+                  care@aashwashan.com.
+                </p>
+
+                <div className="border-t my-6" />
+
+                <h3 className="text-lg font-bold mb-3">Privacy Policy</h3>
+
+                <PrivacyPolicy compact />
+              </div>
+
+              <div className="p-5 border-t bg-white">
+                <label className="flex items-start gap-3 text-sm text-gray-700">
+                  <input
+                    type="checkbox"
+                    checked={consentChecked}
+                    onChange={(e) => setConsentChecked(e.target.checked)}
+                    className="mt-1 w-4 h-4 accent-teal-600"
+                  />
+                  <span>
+                    I agree to the Terms & Conditions and Privacy Policy.
+                  </span>
+                </label>
+
+                <button
+                  type="button"
+                  onClick={confirmBooking}
+                  disabled={!consentChecked || isSubmitting}
+                  className="w-full mt-4 bg-teal-600 text-white py-3 rounded-xl font-semibold disabled:bg-gray-300 disabled:cursor-not-allowed"
+                >
+                  {isSubmitting ? "Submitting..." : "Accept & Continue"}
+                </button>
+              </div>
+
             </div>
           </div>
         )}

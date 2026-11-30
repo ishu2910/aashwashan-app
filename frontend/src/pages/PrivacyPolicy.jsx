@@ -1,27 +1,29 @@
 import React from "react";
 
-const PrivacyPolicy = () => {
+const PrivacyPolicy = ({ compact = false }) => {
   const updated = "29 November 2026";
 
   return (
-    <main className="min-h-screen bg-white text-gray-800">
-      <section className="bg-gradient-to-br from-teal-50 to-cyan-50 py-16 px-4">
-        <div className="max-w-4xl mx-auto">
-          <p className="text-teal-600 font-semibold mb-3">AASHWASHAN</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Privacy Policy
-          </h1>
-          <p className="text-gray-600">
-            Your privacy matters to us. Here is how we collect, use and
-            protect your information.
-          </p>
-          <p className="text-sm text-gray-500 mt-4">
-            Last updated: {updated}
-          </p>
-        </div>
-      </section>
+    <main className={compact ? "bg-white text-gray-800" : "min-h-screen bg-white text-gray-800"}>
+            {!compact && (
+        <section className="bg-gradient-to-br from-teal-50 to-cyan-50 py-16 px-4">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-teal-600 font-semibold mb-3">AASHWASHAN</p>
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Privacy Policy
+            </h1>
+            <p className="text-gray-600">
+              Your privacy matters to us. Here is how we collect, use and
+              protect your information.
+            </p>
+            <p className="text-sm text-gray-500 mt-4">
+              Last updated: {updated}
+            </p>
+          </div>
+        </section>
+      )}
 
-      <article className="max-w-4xl mx-auto px-4 py-12 space-y-9 leading-7">
+      <article className={compact ? "px-4 py-6 space-y-6 leading-7" : "max-w-4xl mx-auto px-4 py-12 space-y-9 leading-7"}>
         <section>
           <h2 className="text-2xl font-semibold mb-3">1. About This Policy</h2>
           <p>
@@ -229,14 +231,15 @@ const PrivacyPolicy = () => {
           </p>
         </section>
 
-        <section>
+                <section>
           <h2 className="text-2xl font-semibold mb-3">11. Children's Privacy</h2>
           <p>
-            Our services are intended for adults. We do not knowingly
-            seek to collect personal information from children through
-            our services without appropriate authorisation. If you
-            believe a child has provided us personal information,
-            please contact us.
+            Our services may be available to both adults and minors.
+            Where services are provided to a minor, appropriate
+            consent and involvement of a parent or legal guardian
+            will be required. We handle personal information relating
+            to minors in accordance with applicable laws and our
+            privacy practices.
           </p>
         </section>
 

@@ -159,6 +159,9 @@ class AppointmentRequestModel(Base):
     order_id = Column(String, nullable=True)
     meeting_link = Column(String, nullable=True)
     payment_verified_at = Column(DateTime(timezone=True), nullable=True)
+    consent_accepted = Column(Boolean, nullable=True)
+    consent_timestamp = Column(DateTime(timezone=True), nullable=True)
+    consent_version = Column(String, nullable=True)
 
     created_at = Column(DateTime(timezone=True), default=utc_now)
 
