@@ -25,6 +25,7 @@ import EmotionalOSPage from "./pages/EmotionalOSPage";
 import AdminLoginPage from "./pages/AdminLoginPage";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
 import TherapistLoginPage from "./pages/TherapistLoginPage";
+import ThankYouPage from "./pages/ThankYouPage";
 import TherapistDashboardPage from "./pages/TherapistDashboardPage";
 import UserAuthPage from "./pages/UserAuthPage";
 import Error404 from "./pages/Error404";
@@ -70,6 +71,7 @@ function AppRoutes() {
       <ScrollToTop />
       <Routes>
         {/* Public Routes */}
+        <Route path="/thank-you" element={<PublicLayout><ThankYouPage /></PublicLayout>} />
         <Route path="/" element={<PublicLayout><Homepage /></PublicLayout>} />
         <Route path="/about" element={<PublicLayout><AboutPage /></PublicLayout>} />
         <Route path="/services" element={<PublicLayout><EmotionalOSPage /></PublicLayout>} />

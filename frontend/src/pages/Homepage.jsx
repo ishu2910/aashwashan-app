@@ -275,7 +275,13 @@ React.useEffect(() => {
     }
 
     closeModal();
-    setBookingComplete(true);
+
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+  event: "appointment_request_success"
+});
+
+navigate("/thank-you");
 
     toast({
       title: "Request Submitted!",
