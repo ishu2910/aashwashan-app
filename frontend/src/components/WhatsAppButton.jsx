@@ -1,20 +1,21 @@
 import React from 'react';
-import { MessageCircle } from 'lucide-react';
 
 const WhatsAppButton = () => {
   const phoneNumber = '918950772282';
-  
- const handleClick = () => {
-  if (window.gtag) {
-    window.gtag('event', 'whatsapp_click', {
-      event_category: 'conversion',
-      event_label: 'whatsapp_contact'
-    });
-  }
 
-  const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent('Hi, I need help regarding mental health support.')}`;
-  window.open(url, '_blank');
-};
+  const handleClick = () => {
+    if (window.gtag) {
+      window.gtag('event', 'whatsapp_click', {
+        event_category: 'conversion',
+        event_label: 'whatsapp_contact'
+      });
+    }
+
+    const message = "Hi Aashwashan! I'm interested in learning more about your mental wellness support services. Could you please guide me?";
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <button

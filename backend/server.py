@@ -3,7 +3,7 @@ from models import SelfAssessment
 
 from dotenv import load_dotenv
 load_dotenv()
-from fastapi import FastAPI, APIRouter, HTTPException, Depends, Body
+from fastapi import FastAPI, APIRouter, HTTPException, Depends, Body, Request
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -1900,22 +1900,54 @@ async def send_whatsapp_message(request: WhatsAppMessageRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 @whatsapp_router.post("/webhook")
-async def whatsapp_webhook(request: dict):
+async def whatsapp_webhook(request: Request):
+    """Receive incoming Twilio WhatsApp messages and reply through Saathi."""
+    from fastapi import Request, Response
+    from twilio.request_validator import RequestValidator
+
     try:
-        from_number = request.get('From', '').replace('whatsapp:', '')
-        body = request.get('Body', '').strip()
+        form = await request.form()
+        form_data = dict(form)
 
-        logger.info(f"Incoming WhatsApp from {from_number}: {body}")
+        # Verify that the incoming request was sent by Twilio.
+        signature = request.headers.get("X-Twilio-Signature", "")
+        auth_token = os.getenv("TWILIO_AUTH_TOKEN", "")
+        if not auth_token or not RequestValidator(auth_token).validate(
+            str(request.url), form_data, signature
+        ):
+            logger.warning("Rejected WhatsApp webhook: invalid Twilio signature")
+            raise HTTPException(status_code=403, detail="Invalid webhook signature")
 
-        if body.lower() in ['hi', 'hello', 'hey', 'start', 'help']:
-            whatsapp_service.send_welcome_message(from_number)
+        from_number = str(form_data.get("From", "")).replace("whatsapp:", "").strip()
+        body = str(form_data.get("Body", "")).strip()
 
-        return {"status": "received"}
+        if not from_number or not body:
+            return Response(content="<Response/>", media_type="application/xml")
 
+        api_key = os.getenv("OPENAI_API_KEY")
+        if not api_key:
+            logger.error("WhatsApp AI reply unavailable: OPENAI_API_KEY missing")
+            return Response(content="<Response/>", media_type="application/xml")
+
+        # Keep each WhatsApp sender's conversation separate.
+        session_id = f"whatsapp-{from_number}"
+        reply = await _chat_openai_fallback(session_id, body, api_key)
+
+        # Twilio client is synchronous, so run the send operation off the event loop.
+        result = await asyncio.to_thread(
+            whatsapp_service.send_message, from_number, reply
+        )
+
+        if not result.get("success"):
+            logger.error("WhatsApp AI reply failed: %s", result.get("error"))
+
+        return Response(content="<Response/>", media_type="application/xml")
+
+    except HTTPException:
+        raise
     except Exception as e:
-        logger.error(f"WhatsApp webhook error: {str(e)}")
-        return {"status": "error", "message": str(e)}
-
+        logger.exception("WhatsApp webhook error: %s", str(e))
+        return Response(content="<Response/>", media_type="application/xml")
 
 from pydantic import BaseModel
 
@@ -1935,13 +1967,6 @@ async def book_session(data: BookingRequest):
 
 # ==================== INCLUDE ALL ROUTERS ====================
 
-
-# -------- define routers --------
-
-
-@whatsapp_router.post("/send")
-async def send_whatsapp_message(request: WhatsAppMessageRequest):
-      return {"msg": "working"}
 
 # include routers
 app.include_router(api_router)
