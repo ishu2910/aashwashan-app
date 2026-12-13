@@ -33,17 +33,18 @@ const [showComments, setShowComments] = useState({});
 const [newComment, setNewComment] = useState({});
 
 
-useEffect(() => {
-  fetchPosts();
+const fetchComments = useCallback(async (postId) => {
+  const { data } = await supabase
+    .from("post_comments")
+    .select("*")
+    .eq("post_id", postId)
+    .order("created_at", { ascending: true });
 
-  if (window.gtag) {
-    window.gtag('event', 'community_view', {
-      event_category: 'page',
-      event_label: 'community_page_open'
-    });
-  }
-
-}, [fetchPosts]);
+  setComments(prev => ({
+    ...prev,
+    [postId]: data || []
+  }));
+}, []);
 
 // 📥 Fetch posts
 const fetchPosts = useCallback(async () => {
@@ -71,6 +72,17 @@ setTrendingPosts(sorted.slice(0, 3));
 setIsLoading(false);
 
 }, [fetchComments]);
+
+useEffect(() => {
+  fetchPosts();
+
+  if (window.gtag) {
+    window.gtag('event', 'community_view', {
+      event_category: 'page',
+      event_label: 'community_page_open'
+    });
+  }
+}, [fetchPosts]);
 
 // 🕒 Time format
 const formatTimestamp = (dateString) => {
@@ -125,18 +137,7 @@ const toggleComments = (postId) => {
   }));
 };
 
-const fetchComments = async (postId) => {
-  const { data } = await supabase
-    .from("post_comments")
-    .select("*")
-    .eq("post_id", postId)
-    .order("created_at", { ascending: true });
 
-  setComments(prev => ({
-    ...prev,
-    [postId]: data || []
-  }));
-};
 
 const handleAddComment = async (postId) => {
   const text = newComment[postId];
