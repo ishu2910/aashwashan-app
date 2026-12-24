@@ -298,70 +298,20 @@ const SingleBlog = () => {
   );
 };
 
-// Component to generate structured article content for static articles
+
 const ArticleContent = ({ article }) => {
-  const { excerpt, category } = article;
-
-  const categoryContent = {
-    "Research & Studies": {
-      sections: [
-        { heading: "Key Findings", body: `The research highlighted in this article points to significant developments in our understanding of mental health. ${excerpt} This study adds to the growing body of evidence suggesting that lifestyle factors play a crucial role in psychological wellbeing, particularly among young adults aged 18-30 who face unique pressures in today's fast-paced world.` },
-        { heading: "What This Means", body: "These findings have important implications for how we approach mental health care in India. Healthcare professionals are increasingly recognizing that early intervention and awareness can prevent more severe conditions from developing. The data suggests that simple behavioral changes, when implemented consistently, can have a meaningful impact on mental health outcomes." },
-        { heading: "Expert Perspective", body: `"Mental health research in India is finally getting the attention it deserves," say experts in the field. With institutions like AIIMS, IIT, and NIMHANS actively contributing to mental health research, there is growing optimism that evidence-based interventions will become more accessible to the general population. The challenge remains in translating these findings into practical, everyday solutions.` }
-      ]
-    },
-    "Policy & Budget": {
-      sections: [
-        { heading: "Policy Overview", body: `${excerpt} This development marks a significant shift in how mental health is prioritized within India's healthcare framework. Policymakers are increasingly acknowledging that mental health infrastructure needs the same level of investment and attention as physical health services.` },
-        { heading: "Impact on Healthcare Access", body: "The policy changes outlined here are expected to improve access to mental health services across India, particularly in underserved rural and semi-urban areas. By expanding the network of wellness centers and training more mental health professionals, the government aims to reduce the treatment gap that currently affects millions of Indians." },
-        { heading: "Looking Ahead", body: "While these policy measures are a step in the right direction, experts emphasize that implementation will be key. Consistent funding, trained professionals, and community awareness programs will be essential to ensure that these policies translate into real improvements in people's lives." }
-      ]
-    },
-    "Healthcare News": {
-      sections: [
-        { heading: "Current Developments", body: `${excerpt} The healthcare sector in India is undergoing a transformation in how mental health services are delivered. From telemedicine platforms to community-based interventions, innovative approaches are making care more accessible than ever before.` },
-        { heading: "Addressing the Treatment Gap", body: "India faces a significant mental health treatment gap, with estimates suggesting that nearly 80% of those needing care do not receive it. The developments described in this article represent progress toward closing this gap, but significant challenges remain in terms of affordability, availability, and stigma reduction." },
-        { heading: "What You Can Do", body: "If you or someone you know is struggling with mental health challenges, remember that seeking help is a sign of strength. Start by talking to a trusted friend, family member, or a professional. Many organizations, including Aashwashan, offer accessible and affordable mental health support." }
-      ]
-    },
-    "Workplace Wellness": {
-      sections: [
-        { heading: "The Workplace Reality", body: `${excerpt} The modern workplace, especially post-pandemic, has created new challenges for mental health. Remote work, always-on culture, and blurred boundaries between personal and professional life are contributing to rising rates of burnout and stress among Indian professionals.` },
-        { heading: "What Organizations Are Doing", body: "Forward-thinking companies in India are beginning to implement mental health programs, including Employee Assistance Programs (EAPs), mental health days, and wellness workshops. Some are even adopting 'right to disconnect' policies to help employees maintain healthy boundaries." },
-        { heading: "Tips for Individuals", body: "While organizational change is important, individuals can also take steps to protect their mental health at work. Setting clear boundaries, taking regular breaks, practicing mindfulness, and seeking support when needed are all effective strategies. Remember, your mental health is just as important as your career goals." }
-      ]
-    },
-    "Self-Care": {
-      sections: [
-        { heading: "Understanding Self-Care", body: `${excerpt} Self-care is not just about spa days and vacations - it's about consistently making choices that support your physical, emotional, and mental wellbeing. In India's high-pressure culture, this can be particularly challenging but is more important than ever.` },
-        { heading: "Practical Approaches", body: "Effective self-care looks different for everyone, but some universally helpful practices include regular physical activity, adequate sleep, maintaining social connections, and engaging in activities that bring you joy. The key is consistency rather than perfection." },
-        { heading: "Making It Sustainable", body: "The best self-care routine is one you can actually maintain. Start small - even 10 minutes of mindful breathing or a short walk can make a difference. The goal is to build habits that become a natural part of your daily life, not additional sources of stress." }
-      ]
-    },
-    "Trends": {
-      sections: [
-        { heading: "Emerging Patterns", body: `${excerpt} The mental health landscape in India is evolving rapidly, driven by increased awareness, technology adoption, and changing social attitudes. These trends reflect a broader shift toward prioritizing psychological wellbeing alongside physical health.` },
-        { heading: "Technology's Role", body: "Digital mental health platforms, AI-powered wellness tools, and teletherapy services are making mental health support more accessible than ever. Young Indians, in particular, are embracing these technologies as a first step toward seeking professional help." },
-        { heading: "The Road Ahead", body: "As mental health awareness continues to grow in India, we can expect to see even more innovative solutions and services emerge. The challenge will be ensuring that these developments reach those who need them most, including marginalized and underserved communities." }
-      ]
-    }
-  };
-
-  const content = categoryContent[category] || categoryContent["Healthcare News"];
-
   return (
-    <div className="space-y-8 text-gray-700 leading-relaxed">
-      {content.sections.map((section, idx) => (
-        <div key={idx}>
-          <h2 className="text-2xl font-bold text-gray-800 mb-4">{section.heading}</h2>
-          <p className="leading-relaxed">{section.body}</p>
-        </div>
-      ))}
-      
-      <blockquote className="border-l-4 border-teal-500 pl-6 py-3 my-8 bg-teal-50 rounded-r-xl italic text-gray-600">
-        "Mental health is not a destination, but a process. It's about how you drive, not where you're going."
-        <footer className="mt-2 text-sm text-gray-500 not-italic">— Mental Health Professional</footer>
-      </blockquote>
+    <div className="space-y-6 text-gray-700 leading-relaxed">
+      {article.excerpt ? (
+        <p className="text-lg leading-8">{article.excerpt}</p>
+      ) : (
+        <p>Full article content is currently unavailable.</p>
+      )}
+
+      <p className="text-sm text-gray-500 border-t pt-4">
+        This page provides a short preview. Please visit the cited source
+        for the original publication, where a source link is available.
+      </p>
     </div>
   );
 };
