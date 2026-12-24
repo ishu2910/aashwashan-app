@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import SEO from '../components/SEO';
 import { Link } from 'react-router-dom';
 import { 
   Heart, Brain, Sparkles, Target, TrendingUp, Shield, 
@@ -94,6 +95,11 @@ const EmotionalOSPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-teal-50/30">
+      <SEO
+        title="Emotional Wellness & Personal Growth Tools | Aashwashan"
+        description="Explore Aashwashan's Emotional Operating System: practical tools for self-awareness, confidence, emotional clarity and personal growth."
+        url="https://aashwashan.com/emotional-os"
+      />
       {/* Hero Section */}
       <section className="relative py-20 bg-gradient-to-br from-teal-600 via-cyan-600 to-blue-700 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-30">
@@ -472,3 +478,4 @@ const EmotionalOSPage = () => {
 };
 
 export default EmotionalOSPage;
+

@@ -1,4 +1,8 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin/
+Disallow: /auth
+Disallow: /therapist/
+Disallow: /thank-you
 
 Sitemap: https://aashwashan.com/sitemap.xml

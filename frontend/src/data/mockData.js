@@ -114,18 +114,20 @@ sessions: 800,
   id: 3,
   name: "Kanika Dhariwal",
   linkedin: "https://www.linkedin.com/in/kanika-dhariwal-308999407/",
-  role: "Mental Wellness Coach",
-  experience: "200+ Coaching Sessions",
+  role: "Mental Wellness Coach & Spiritual Wellness Practitioner",
+  experience: "300+ Coaching Sessions",
   image: "https://res.cloudinary.com/qqjn11uq/image/upload/v1783939898/Kanika_image_m6bjan.jpg",
+  linkedin: "https://www.linkedin.com/in/kanika-dhariwal-308999407/",
   price45: "1200",
   price60: null,
-  specialization: "Emotional Wellbeing & Mindfulness",
+  specialization: "Emotional Wellbeing, Mindfulness & Stress Management",
   skills: [
     "Stress Management",
-    "Mindfulness",
-    "Relationship Guidance",
+    "Meditation & Mindfulness",
+    "Breathwork & Relaxation",
     "Emotional Support"
-  ]
+  ],
+  bio: "Kanika Dhariwal is a Mental Wellness Coach and Spiritual Wellness Practitioner who supports emotional wellbeing, self-awareness and personal growth through mindfulness, meditation, breathwork and relaxation practices."
 }
 
 ];
@@ -134,26 +136,47 @@ export const testimonials = [
   {
     id: 1,
     name: "Ruchi Goyal",
-    role: "Individual Therapy Client",
-    rating: 5,
-    text: "Therapy helped me manage my anxiety.",
-    icon: "user"
+    age: 48,
+    focus: "Anxiety",
+    sessions: 2,
+    therapist: "Prakhar Tiwari",
+    text: "Ruchi completed two sessions for anxiety with Prakhar Tiwari and experienced improvement afterwards."
   },
   {
     id: 2,
-    name: "Rahul Singh Mandloi",
-    role: "Loneliness support",
-    rating: 5,
-    text: "I felt heard for the first time.",
-    icon: "users"
+    name: "Harsh Jain",
+    age: 22,
+    focus: "Breakup Support",
+    sessions: 2,
+    therapist: "Kanika Dhariwal",
+    text: "Harsh took two sessions with Kanika Dhariwal while navigating the emotional challenges of a breakup."
   },
   {
     id: 3,
-    name: "Harsh Jain",
-    role: "Anxiety attacks due to breakup",
-    rating: 5,
-    text: "I finally started sleeping peacefully.",
-    icon: "heart"
+    name: "Sujit Dutta",
+    age: 63,
+    focus: "Anxiety, Guilt & Habits",
+    sessions: 8,
+    therapist: "Kanika Dhariwal",
+    text: "After facing anxiety, guilt and unhealthy habits for around 20 years, Sujit completed eight sessions with Kanika and reported feeling better afterwards."
+  },
+  {
+    id: 4,
+    name: "Deepak Punia",
+    age: 35,
+    focus: "Career Guidance",
+    sessions: 3,
+    therapist: "Kanika Dhariwal",
+    text: "Deepak completed three career guidance sessions with Kanika. He gained clarity and felt encouraged to start taking action towards his goals."
+  },
+  {
+    id: 5,
+    name: "Gayatri Adak",
+    age: 25,
+    focus: "Depression & Anxiety",
+    sessions: 1,
+    therapist: "Sonali Mishra",
+    text: "Gayatri attended one session with Sonali Mishra while experiencing depression and anxiety. She reported feeling much better afterwards."
   }
 ];
 
@@ -311,3 +334,6 @@ export const blogPosts = [
     source: "Times of India"
   }
 ];
+
+
+

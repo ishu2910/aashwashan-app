@@ -1,4 +1,5 @@
 import React from "react";
+import SEO from '../components/SEO';
 import { useParams, useNavigate } from "react-router-dom";
 import { team } from "../data/mockData";
 import { BadgeCheck, ArrowLeft, Star, Linkedin } from "lucide-react";
@@ -56,6 +57,11 @@ const TherapistProfilePage = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 py-10">
+      <SEO
+        title={`${therapist.name} | Online Therapist at Aashwashan`}
+        description={`Learn about ${therapist.name}, ${therapist.role}, and their specialization in ${therapist.specialization}. Explore online mental health support at Aashwashan.`}
+        url={`https://aashwashan.com/therapists/${id}`}
+      />
       <div className="container mx-auto px-4 max-w-5xl">
 
         <button

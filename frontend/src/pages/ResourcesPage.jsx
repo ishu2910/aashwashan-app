@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import SEO from '../components/SEO';
 import { Link } from 'react-router-dom';
 import { CheckCircle, X, User, Mail, Phone, Calendar, Clock, CreditCard, BookOpen, Users, Video, FileText, Play, Pause } from 'lucide-react';
 import { services, team } from '../data/mockData';
@@ -202,6 +203,11 @@ const ResourcesPage = () => {
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
             <p className="text-teal-100 font-medium uppercase tracking-widest text-sm mb-4">RESOURCES</p>
+            <SEO
+              title="Free Mental Wellness Tools & Resources | Aashwashan"
+              description="Explore mental wellness resources and practical tools from Aashwashan to support emotional wellbeing, self-awareness and everyday mental health."
+              url="https://aashwashan.com/resources"
+            />
             <h1 className="text-4xl lg:text-5xl font-semibold mb-6">Resources</h1>
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 max-w-3xl mx-auto border border-white/20">
               <h2 className="text-2xl font-semibold mb-4">Do You Know What?</h2>
@@ -503,3 +509,4 @@ const ResourcesPage = () => {
 };
 
 export default ResourcesPage;
+

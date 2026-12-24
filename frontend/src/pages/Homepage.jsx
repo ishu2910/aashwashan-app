@@ -550,12 +550,12 @@ navigate("/thank-you");
               className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold mb-6 sm:mb-8 leading-tight animate-fade-in delay-200"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
-              How are you feeling<br />
-              <span className="italic font-normal text-teal-200"></span>
+              Online Therapy &amp; Counselling<br />
+              <span className="italic font-normal text-teal-200">in India</span>
             </h1>
             
             <p className="text-base sm:text-lg md:text-xl text-white/90 mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed animate-fade-in delay-300" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-              You don't have to face this alone. Whatever you're going through, we're here to listen, understand, and help you move forward—one conversation at a time.
+              You don't have to figure everything out alone. Connect with psychologists online for support with stress, anxiety, relationships and emotional wellbeing.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in delay-400">
@@ -605,16 +605,16 @@ navigate("/thank-you");
           </div>
         </section>
 
-        {/* SECTION 2: How Life Feels Better After Therapy */}
+        {/* SECTION 2: How Online Therapy Can Improve Your Everyday Life */}
         <section className="py-12 sm:py-24 bg-white">
           <div className="container mx-auto px-4">
             <div className="text-center mb-8 sm:mb-16">
               <p className="text-teal-600 font-medium uppercase tracking-[0.2em] text-sm mb-4">The Benefits</p>
               <h2 className="text-3xl lg:text-4xl font-semibold mb-4 text-gray-800" style={{ fontFamily: "'Playfair Display', serif" }}>
-                How Life Feels Better After Therapy
+                How Online Therapy Can Improve Your Everyday Life
               </h2>
               <p className="text-gray-600 max-w-2xl mx-auto text-lg" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-                Real improvements that make a difference in your daily life
+                Professional counselling can help you manage stress, understand your emotions, build healthier relationships and feel more confident in everyday life.
               </p>
             </div>
 
@@ -668,10 +668,10 @@ data-aos-delay={idx * 120}
             <div className="max-w-6xl mx-auto">
               <div className="text-center mb-10">
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
-                  Talk to someone who gets it.
+                  Find the Right Online Therapist for You
                 </h2>
                 <p className="text-gray-500 text-base sm:text-lg max-w-xl mx-auto">
-                  Book a session with a therapist who understands your journey. Online, private, and at your pace.
+                  Explore our therapists and connect with a professional psychologist for confidential online counselling and emotional support.
                 </p>
                 
               </div>
@@ -691,7 +691,7 @@ transition-all duration-500"
                     data-testid={`homepage-therapist-${member.id}`}
                   >
                     <div className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-2xl overflow-hidden shrink-0 border border-gray-200 shadow-md">
-                      <img src={member.image} alt={member.name} className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110" />
+                      <img src={member.image} alt={`${member.name} - Online Therapist at Aashwashan`} className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110" />
                     </div>
                     <div className="flex-1 min-w-0 text-center sm:text-left">
                       <h4 className="text-base sm:text-lg font-bold text-gray-900 group-hover:text-teal-600 transition-colors">{member.name}</h4>
@@ -794,16 +794,16 @@ transition-all duration-500"
 
 
 
-        {/* SECTION: How It Works - Professional Timeline */}
+        {/* SECTION: How Online Therapy at Aashwashan Works - Professional Timeline */}
         <section className="py-16 sm:py-24 bg-gradient-to-br from-gray-50 to-teal-50/30">
           <div className="container mx-auto px-4">
             <div className="text-center mb-8 sm:mb-16">
               <p className="text-teal-600 font-medium uppercase tracking-[0.2em] text-sm mb-4">Your Healing Journey</p>
-              <h3 className="text-3xl lg:text-4xl font-semibold mb-4 text-gray-800" style={{ fontFamily: "'Playfair Display', serif" }}>
-                How It Works
-              </h3>
+              <h2 className="text-3xl lg:text-4xl font-semibold mb-4 text-gray-800" style={{ fontFamily: "'Playfair Display', serif" }}>
+                How Online Therapy at Aashwashan Works
+              </h2>
               <p className="text-gray-600 max-w-2xl mx-auto text-lg" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-                A simple, supportive process designed around you
+                A simple online counselling process to help you find the right therapist and get professional emotional support.
               </p>
             </div>
 
@@ -815,10 +815,10 @@ transition-all duration-500"
                 
                 <div className="grid md:grid-cols-4 gap-8 relative z-10">
                   {[
-                    { num: '01', title: "Recognize", subtitle: "The First Step", desc: 'Acknowledge that you need support. Asking for help is a sign of strength.', icon: Heart },
+                    { num: '01', title: "Recognize", subtitle: "The First Step", desc: 'Recognize when you could benefit from professional mental health support. Taking the first step is a sign of strength.', icon: Heart },
                     { num: '02', title: "Connect", subtitle: "Reach Out", desc: 'Book a session or take our assessment. We\'re here to listen without judgment.', icon: Phone },
                     { num: '03', title: "Match", subtitle: "Find Your Therapist", desc: 'We\'ll connect you with the therapist who best understands your concerns.', icon: Users },
-                    { num: '04', title: "One Step at a Time", subtitle: "Feel Better", desc: 'Small conversations can lead to meaningful change. Healing happens at your own pace.', icon: Sparkles }
+                    { num: '04', title: "One Step at a Time", subtitle: "Feel Better", desc: 'Connect with your therapist online, discuss your concerns and work towards meaningful change at your own pace.', icon: Sparkles }
                   ].map((step, idx) => (
                     <div
 key={idx}
@@ -1250,11 +1250,11 @@ decision I made.
           <div className="container mx-auto px-4">
             <div className="text-center mb-8 sm:mb-16">
               <p className="text-teal-600 font-medium uppercase tracking-[0.2em] text-sm mb-4">TOOLS & RESOURCES</p>
-              <h3 className="text-3xl lg:text-4xl font-semibold mb-4 text-gray-800" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Tools for Your Well-Being
-              </h3>
+              <h2 className="text-3xl lg:text-4xl font-semibold mb-4 text-gray-800" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Free Mental Wellness Tools & Resources
+              </h2>
               <p className="text-gray-600 max-w-2xl mx-auto text-lg" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-                Practical, therapist-informed tools to help you understand your emotions, manage daily challenges, and support your mental well-being.
+                Explore free mental wellness tools, guided breathing exercises and self-assessments to better understand and support your emotional well-being.
               </p>
             </div>
 
@@ -1376,73 +1376,90 @@ decision I made.
         </section>
 
         {/* SECTION: What Our Clients Say */}
-        <section className="py-12 sm:py-24 bg-gradient-to-br from-gray-50 to-teal-50/30">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-8 sm:mb-16">
-              <p className="text-teal-600 font-medium uppercase tracking-[0.2em] text-sm mb-4">Testimonials</p>
-              <h3 className="text-3xl lg:text-4xl font-semibold mb-4 text-gray-800" style={{ fontFamily: "'Playfair Display', serif" }}>
-                What Our Clients Say
-              </h3>
-              <p className="text-gray-600 max-w-2xl mx-auto text-lg" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-                Every story started with one small step. Today, these journeys remind others that healing is possible.
+        <section className="relative overflow-hidden py-16 sm:py-24 bg-gradient-to-br from-gray-50 via-white to-teal-50/50">
+          <div className="absolute -top-24 -left-24 w-72 h-72 bg-teal-100/40 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-cyan-100/40 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+              <p className="text-teal-600 font-semibold uppercase tracking-[0.22em] text-xs sm:text-sm mb-4">Testimonials</p>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold mb-5 text-gray-800 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Real Stories, <span className="text-teal-600 italic">Meaningful Change</span>
+              </h2>
+              <p className="text-gray-600 text-base sm:text-lg leading-relaxed" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                Experiences shared by individuals who took a step towards their mental wellbeing with Aashwashan.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {testimonials.map((testimonial) => (
-                <div key={testimonial.id}
-data-aos="flip-left" className="group bg-white rounded-2xl p-8 shadow-lg border border-gray-100
-  transition-all duration-500
-  hover:-translate-y-3
-  hover:shadow-[0_25px_60px_rgba(20,184,166,0.15)]
-  hover:border-teal-200">
-                  <div className="flex items-center space-x-4 mb-6">
-                    <div className="w-16 h-16 bg-gradient-to-r from-teal-500 to-cyan-600 rounded-full flex items-center justify-center
-  transition-all duration-500
-  group-hover:scale-110
-  group-hover:rotate-6
-  group-hover:shadow-xl">
-                      {getTestimonialIcon(testimonial.icon)}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 lg:gap-6 max-w-6xl mx-auto">
+              {testimonials.map((testimonial, index) => (
+                <article
+                  key={testimonial.id}
+                  data-aos="fade-up"
+                  data-aos-delay={index * 80}
+                  className={`group lg:col-span-2 ${index >= 3 ? "lg:col-span-3 lg:mx-8" : ""} flex flex-col bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-7 border border-teal-100 shadow-[0_10px_35px_rgba(15,118,110,0.07)] hover:shadow-[0_18px_45px_rgba(15,118,110,0.13)] hover:-translate-y-1 transition-all duration-300`}
+                >
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="w-14 h-14 shrink-0 rounded-full bg-gradient-to-br from-teal-500 to-cyan-600 text-white flex items-center justify-center font-semibold text-lg shadow-md">
+                      {testimonial.name.split(" ").map(part => part[0]).slice(0, 2).join("")}
                     </div>
                     <div>
-                      <h4 className="text-lg font-bold text-gray-800 transition-colors duration-300 group-hover:text-teal-600">{testimonial.name}</h4>
-                      <p className="text-sm text-gray-500">{testimonial.role}</p>
+                      <h3 className="font-bold text-gray-800 text-lg">{testimonial.name}</h3>
+                      <p className="text-sm text-gray-500">Age {testimonial.age}</p>
                     </div>
                   </div>
-                  <div className="flex space-x-1 mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <svg
-    key={i}
-    className="w-5 h-5 text-teal-500 transition-transform duration-300 group-hover:scale-125"
-    fill="currentColor"
-    viewBox="0 0 20 20"
-  >
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <div className="text-5xl text-teal-100 font-serif leading-none mb-3 select-none">
-    “
-  </div>
-                  <p className="text-gray-600 italic leading-8 text-[16px] transition-colors duration-300 group-hover:text-gray-700">
-                    "{testimonial.text}"
+
+                  <span className="self-start rounded-full bg-teal-50 text-teal-700 border border-teal-100 px-3 py-1.5 text-xs sm:text-sm font-semibold mb-4">
+                    {testimonial.focus}
+                  </span>
+
+                  <div className="text-4xl leading-none text-teal-300 font-serif mb-1" aria-hidden="true">“</div>
+                  <p className="text-gray-600 text-[15px] sm:text-base leading-relaxed flex-grow">
+                    {testimonial.text}
                   </p>
-                </div>
+
+                  <div className="mt-6 pt-4 border-t border-gray-100 flex flex-col gap-3 text-sm">
+                    <span className="inline-flex items-center gap-2 text-gray-700 font-semibold">
+                      <Calendar className="w-4 h-4 text-teal-600" />
+                      {testimonial.sessions} {testimonial.sessions === 1 ? "Session" : "Sessions"}
+                    </span>
+                    <span className="inline-flex items-center gap-2 text-gray-600">
+                      <User className="w-4 h-4 text-teal-600" />
+                      With <strong className="text-teal-700">{testimonial.therapist}</strong>
+                    </span>
+                  </div>
+                </article>
               ))}
+            </div>
+
+            <div className="max-w-5xl mx-auto mt-12 sm:mt-16 pt-7 border-t border-teal-100">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4">
+                <div className="flex items-center justify-center gap-3 text-gray-700">
+                  <ShieldCheck className="w-7 h-7 text-teal-700 shrink-0" />
+                  <span className="text-sm font-medium">Confidential &amp; Safe</span>
+                </div>
+                <div className="flex items-center justify-center gap-3 text-gray-700 sm:border-x sm:border-teal-100 sm:px-3">
+                  <Users className="w-7 h-7 text-teal-700 shrink-0" />
+                  <span className="text-sm font-medium">Qualified &amp; Experienced Therapists</span>
+                </div>
+                <div className="flex items-center justify-center gap-3 text-gray-700">
+                  <HeartHandshake className="w-7 h-7 text-teal-700 shrink-0" />
+                  <span className="text-sm font-medium">Personalized &amp; Practical Support</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
-
         {/* SECTION: FAQ */}
         <section className="py-12 sm:py-24 bg-white">
           <div className="container mx-auto px-4">
             <div className="text-center mb-8 sm:mb-16">
               <p className="text-teal-600 font-medium uppercase tracking-[0.2em] text-sm mb-4">FAQs</p>
-              <h3 className="text-3xl lg:text-4xl font-semibold mb-4 text-gray-800" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Frequently Asked Questions
-              </h3>
+              <h2 className="text-3xl lg:text-4xl font-semibold mb-4 text-gray-800" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Frequently Asked Questions About Online Therapy
+              </h2>
               <p className="text-gray-600 max-w-2xl mx-auto text-lg" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-                Find answers to common questions about our mental health services and what to expect.
+                Find answers about online therapy, counselling sessions, psychologists, bookings and mental health support at Aashwashan.
               </p>
             </div>
 
@@ -3167,3 +3184,9 @@ data-aos="fade-up"
   };
 
   export default Homepage;
+
+
+
+
+
+

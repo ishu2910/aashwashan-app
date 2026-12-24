@@ -1,4 +1,5 @@
 import React from 'react';
+import SEO from '../components/SEO';
 import { useParams, Link } from 'react-router-dom';
 import { CheckCircle, ArrowLeft } from 'lucide-react';
 import { services } from '../data/mockData';
@@ -20,6 +21,11 @@ const SingleService = () => {
 
   return (
     <div>
+      <SEO
+        title={`${service.title} | Online Counselling & Therapy | Aashwashan`}
+        description={service.description}
+        url={`https://aashwashan.com/service/${id}`}
+      />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-blue-100 via-purple-50 to-pink-100 py-20">
         <div className="container mx-auto px-4">

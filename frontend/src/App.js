@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import "./App.css";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -22,6 +22,7 @@ import AppointmentPage from "./pages/AppointmentPage";
 import JoinOurTeamPage from "./pages/JoinOurTeamPage";
 import SelfAssessmentPage from "./pages/SelfAssessmentPage";
 import EmotionalOSPage from "./pages/EmotionalOSPage";
+import ServicesPage from './pages/ServicesPage';
 import AdminLoginPage from "./pages/AdminLoginPage";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
 import TherapistLoginPage from "./pages/TherapistLoginPage";
@@ -74,9 +75,9 @@ function AppRoutes() {
         <Route path="/thank-you" element={<PublicLayout><ThankYouPage /></PublicLayout>} />
         <Route path="/" element={<PublicLayout><Homepage /></PublicLayout>} />
         <Route path="/about" element={<PublicLayout><AboutPage /></PublicLayout>} />
-        <Route path="/services" element={<PublicLayout><EmotionalOSPage /></PublicLayout>} />
+        <Route path="/services" element={<PublicLayout><ServicesPage /></PublicLayout>} />
         <Route path="/resources" element={<PublicLayout><ResourcesPage /></PublicLayout>} />
-        <Route path="/eos" element={<PublicLayout><EmotionalOSPage /></PublicLayout>} />
+        <Route path="/eos" element={<Navigate to="/emotional-os" replace />} />
         <Route path="/emotional-os" element={<PublicLayout><EmotionalOSPage /></PublicLayout>} />
         <Route path="/community" element={<PublicLayout><CommunityPage /></PublicLayout>} />
         <Route path="/service/:id" element={<PublicLayout><SingleService /></PublicLayout>} />
@@ -126,3 +127,5 @@ function App() {
 }
 
 export default App;
+
+
