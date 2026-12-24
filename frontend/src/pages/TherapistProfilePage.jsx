@@ -18,7 +18,7 @@ const availabilityData = {
   3: {
     languages: ['English', 'Hindi', ],
     rating: 4.7,
-    sessions: 800,
+    sessions: 300,
   },
   4: {
     languages: ['English', 'Hindi'],
@@ -281,3 +281,4 @@ const TherapistProfilePage = () => {
 };
 
 export default TherapistProfilePage;
+

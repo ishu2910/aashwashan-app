@@ -2497,7 +2497,7 @@ data-aos="fade-up"
   selectedTherapist.name === "Prakhar Tiwari"
     ? "500+ Sessions Conducted"
     : selectedTherapist.name === "Kanika Dhariwal"
-    ? "200+ Sessions Conducted"
+    ? "300+ Sessions Conducted"
     : "800+ Sessions Conducted"
 }
           </p>
@@ -3184,6 +3184,7 @@ data-aos="fade-up"
   };
 
   export default Homepage;
+
 
 
 

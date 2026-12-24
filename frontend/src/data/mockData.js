@@ -116,6 +116,7 @@ sessions: 800,
   linkedin: "https://www.linkedin.com/in/kanika-dhariwal-308999407/",
   role: "Mental Wellness Coach & Spiritual Wellness Practitioner",
   experience: "300+ Coaching Sessions",
+  sessions: 300,
   image: "https://res.cloudinary.com/qqjn11uq/image/upload/v1783939898/Kanika_image_m6bjan.jpg",
   linkedin: "https://www.linkedin.com/in/kanika-dhariwal-308999407/",
   price45: "1200",
@@ -334,6 +335,7 @@ export const blogPosts = [
     source: "Times of India"
   }
 ];
+
 
 
 
