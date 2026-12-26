@@ -6,7 +6,7 @@ export default function SEO({
   description,
   keywords,
   url,
-  image = "https://res.cloudinary.com/qqjn11uq/image/upload/v1784209957/logo_h9mmmb.jpg",
+  image = "https://aashwashan.com/aashwashan-logo.png",
   articleSchema,
 }) {
   return (
@@ -46,3 +46,5 @@ export default function SEO({
     </Helmet>
   );
 }
+
+

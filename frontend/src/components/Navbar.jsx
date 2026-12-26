@@ -83,7 +83,7 @@ const Navbar = () => {
 {/* Logo with Name */}
 <Link to="/" className="flex items-center shrink-0 group">
   <img
-    src="https://res.cloudinary.com/qqjn11uq/image/upload/v1790353722/logo_5_otnlud.png"
+    src="/aashwashan-logo.png"
     alt="Aashwashan"
     className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
   />
@@ -192,3 +192,4 @@ after:ease-out hover:after:w-full ${isActive('/join-team') ? 'text-teal-600 afte
 };
 
 export default Navbar;
+
