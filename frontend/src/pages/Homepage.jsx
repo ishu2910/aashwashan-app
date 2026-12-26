@@ -551,7 +551,7 @@ navigate("/thank-you");
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Online Therapy &amp; Counselling<br />
-              <span className="italic font-normal text-teal-200">in India</span>
+              
             </h1>
             
             <p className="text-base sm:text-lg md:text-xl text-white/90 mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed animate-fade-in delay-300" style={{ fontFamily: "'DM Sans', sans-serif" }}>
