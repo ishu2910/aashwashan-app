@@ -129,8 +129,25 @@ sessions: 800,
     "Emotional Support"
   ],
   bio: "Kanika Dhariwal is a Mental Wellness Coach and Spiritual Wellness Practitioner who supports emotional wellbeing, self-awareness and personal growth through mindfulness, meditation, breathwork and relaxation practices."
-}
+},
 
+
+  {
+    id: 4,
+    name: "Kuldeep Singh",
+    role: "Clinical Psychologist",
+    specialization: "Clinical Psychology & Mental Health Support",
+    skills: ["Clinical Psychology", "CBT", "DBT", "REBT"],
+    experience: "10+ years",
+    sessions: null,
+    price45: "1800",
+    price60: null,
+    image: "/kuldeep-singh.png",
+    bio: "Kuldeep Singh is a Clinical Psychologist with over 10 years of professional experience, offering evidence-informed psychological support.",
+    education: "M.Sc. Psychology; PhD (Hons); HDS; CESP; PGDRP",
+    credentials: "RCI Licensed; Member, American Psychological Association (APA)",
+    linkedin: "https://www.linkedin.com/in/kuldeep-singh-2a86672b/"
+  },
 ];
 
 export const testimonials = [
@@ -335,6 +352,8 @@ export const blogPosts = [
     source: "Times of India"
   }
 ];
+
+
 
 
 
